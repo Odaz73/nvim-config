@@ -75,10 +75,16 @@ vim.lsp.config("luals", {
     capabilities = caps,
 })
 
-vim.lsp.config("pyright", {
-    cmd = { "pyright-langserver", "--stdio" },
+vim.lsp.config("pylsp", {
+    cmd = { "pylsp" },
     filetypes = { "python" },
-    root_markers = { "pyproject.toml", ".git" },
+    root_markers = {
+        "pyproject.toml",
+        "setup.py",
+        "setup.cfg",
+        "requirements.txt",
+        ".git",
+    },
     capabilities = caps,
 })
 
@@ -103,21 +109,21 @@ vim.lsp.config("clangd", {
     capabilities = caps,
 })
 
-vim.lsp.config("jsonls", {
-    cmd = { "vscode-json-language-server", "--stdio" },
-    filetypes = { "json", "jsonc" },
-    root_markers = { "package.json", ".git" },
+vim.lsp.config("nil_ls", {
+    cmd = { "nil" },
+    filetypes = { "nix" },
+    root_markers = { "flake.nix", "default.nix", ".git" },
     capabilities = caps,
 })
 
 -- enable servers explicitly (IMPORTANT FIX)
 for _, server in ipairs({
     "luals",
-    "pyright",
+    "pylsp",
     "zls",
     "rust_analyzer",
     "clangd",
-    "jsonls",
+    "nil_ls",
 }) do
     vim.lsp.enable(server)
 end

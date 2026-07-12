@@ -49,10 +49,10 @@ return {
             require("mason-lspconfig").setup({
                 ensure_installed = {
                     "lua_ls",
-                    "pyright",
+                    "pylsp",
                     "rust_analyzer",
                     "clangd",
-                    "jsonls",
+                    "nil_ls",
                     "zls",
                 },
                 automatic_installation = true,
