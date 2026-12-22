@@ -52,7 +52,7 @@ return {
                     "pylsp",
                     "rust_analyzer",
                     "clangd",
-                    "nil_ls",
+                    "ols",
                     "zls",
                 },
                 automatic_installation = true,

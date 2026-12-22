@@ -109,10 +109,10 @@ vim.lsp.config("clangd", {
     capabilities = caps,
 })
 
-vim.lsp.config("nil_ls", {
-    cmd = { "nil" },
-    filetypes = { "nix" },
-    root_markers = { "flake.nix", "default.nix", ".git" },
+vim.lsp.config("ols", {
+    cmd = { "ols" },
+    filetypes = { "odin" },
+    root_markers = { "ols.json", ".git" },
     capabilities = caps,
 })
 
@@ -122,8 +122,8 @@ for _, server in ipairs({
     "pylsp",
     "zls",
     "rust_analyzer",
+    "ols",
     "clangd",
-    "nil_ls",
 }) do
     vim.lsp.enable(server)
 end

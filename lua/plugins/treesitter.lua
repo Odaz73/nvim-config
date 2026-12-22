@@ -31,6 +31,7 @@ return {
 		"python",
 		"csv",
 		"markdown",
+		"odin",
 	    },
 	    callback = function(args)
 		vim.treesitter.start(args.buf)
